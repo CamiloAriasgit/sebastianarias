@@ -21,9 +21,9 @@ export function FloatingGlassPill({
   width = 240,
   height = 64,
   scale = 44,
-  aberration = 10,
+  aberration = 1,
   bevelDepth = 24,
-  frost = 0.35,
+  frost = 0.90,
   tint = 0.14,
   className = "",
 }: FloatingGlassPillProps) {
