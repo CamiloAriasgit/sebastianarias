@@ -2,8 +2,11 @@
 import type { Metadata } from 'next'
 import './globals.css'
 import { GoogleTagManager } from '@next/third-parties/google';
-import { Inter } from 'next/font/google';
+import { Inter, Geist } from 'next/font/google';
 import { GeistMono } from 'geist/font/mono';
+import { cn } from "@/lib/utils";
+
+const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
 const inter = Inter({
   subsets: ['latin'],
@@ -48,7 +51,7 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`scroll-smooth ${inter.variable} ${GeistMono.variable}`}
+      className={cn("scroll-smooth", inter.variable, GeistMono.variable, "font-sans", geist.variable)}
     >
       <GoogleTagManager gtmId="GTM-P2SQSJ5W" />
       <body className="antialiased">

@@ -10,12 +10,16 @@ import Pricing from './components/sections/main/Pricing1'
 import FAQ from './components/sections/main/FAQ'
 import CTAFinal from './components/sections/main/CTAFinal1'
 import Footer from './components/layout/Footer'
+import { FloatingGlassPill } from "./components/ui/floating-glass-pill";
 
 export default function Home() {
   return (
     <>
       <Header />
       <main>
+        <FloatingGlassPill width={220} height={56}>
+        <span></span>
+      </FloatingGlassPill>
         <Hero />
         <Problem />
         <Service /> 
