@@ -121,7 +121,7 @@ export default function Pricing() {
                   {plan.name}
                 </span>
                 {plan.highlighted && (
-                  <span className="text-xs flex items-center uppercase tracking-wider bg-gradient-to-r from-blue-500 via-amber-500 to-pink-500 px-2.5 py-1.5 rounded-full">
+                  <span className="text-xs flex items-center uppercase tracking-wider bg-gradient-to-r from-blue-500 via-amber-500 to-pink-500 px-2.5 py-1.5 rounded-full text-white">
                     <Astroid className="text-white inline-block mr-1.5" size={12} />
                     Recomendado
                   </span>

@@ -17,9 +17,9 @@ export default function Home() {
     <>
       <Header />
       <main>
-        <FloatingGlassPill width={220} height={56}>
-        <span></span>
-      </FloatingGlassPill>
+        <FloatingGlassPill className="hidden" width={220} height={56}>
+          <span></span>
+        </FloatingGlassPill>
         <Hero />
         <Problem />
         <Service /> 

@@ -8,6 +8,7 @@ import AboutSection, { aboutGradient } from "../components/sections/desing/Featu
 import Pricing, { pricingGradient } from "../components/sections/desing/Pricing";
 import ServiceSection, { serviceGradient } from "../components/sections/desing/ServiceSection";
 import GradientBackground from "../components/sections/desing/GradientBackground";
+import { FloatingGlassPill } from "../components/ui/floating-glass-pill";
 
 const gradients = [heroGradient, aboutGradient, pricingGradient, serviceGradient];
 
@@ -40,6 +41,9 @@ export default function VersionPage() {
         ref={containerRef}
         className="relative h-[100dvh] snap-y snap-mandatory overflow-y-scroll scroll-smooth"
       >
+        <FloatingGlassPill width={220} height={56}>
+          <span></span>
+        </FloatingGlassPill>
         <Header />
         <HeroSection />
         <AboutSection />
