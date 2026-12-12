@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Header from '../components/layout/Header'
+import Header from '../components/layout/HeaderVersion'
 import ScrollRuler from '../components/ui/ScrollRuler'
 import HeroSection, { heroGradient } from "../components/sections/desing/Hero";
 import AboutSection, { aboutGradient } from "../components/sections/desing/Features1";
