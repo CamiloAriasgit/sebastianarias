@@ -1,115 +1,124 @@
+// components/layout/Header.tsx
 'use client'
 
-import { useEffect, useState, useId } from 'react'
+import { useState } from 'react'
+import Image from 'next/image'
+import Link from 'next/link'
+import { LiquidGlass } from '../ui/liquid-glass'
 
 const WHATSAPP_URL =
   'https://wa.me/573235619283?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20sobre%20el%20servicio%20de%20landing%20pages%20para%20mi%20proyecto%20inmobiliario.'
 
+const NAV_LINKS = [
+  { name: 'Servicio', href: '#servicio' },
+  { name: 'Proceso', href: '#proceso' },
+  { name: 'Demo', href: '#demo' },
+  { name: 'Planes', href: '#pricing' },
+  { name: 'Preguntas', href: '#faq' },
+]
+
 export default function Header() {
-  const [scrolled, setScrolled] = useState(false)
-  const filterId = useId().replace(/:/g, '') // Evita caracteres inválidos en selectores SVG
+  const [isOpen, setIsOpen] = useState(false)
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40)
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
-  // Parámetros dinámicos para el look Apple Liquid Glass adaptado a un Header plano
-  const strength = scrolled ? 40 : 0
-  const chromaticAberration = scrolled ? 4 : 0
-
-  /**
-   * Generamos el mapa de desplazamiento vectorial puro (SVG) optimizado para píldoras.
-   * Usamos gradientes lineales que empujan los canales R y G simulando los bordes redondeados.
-   */
-  const headerHeight = 56;
-  const pillRadius = 28;
-
-  const svgFilterDataUri =
-    "data:image/svg+xml;utf8," +
-    encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
-      <defs>
-        <filter id="${filterId}" color-interpolation-filters="sRGB" x="-10%" y="-10%" width="120%" height="120%">
-          
-          <feImage x="0" y="0" width="100%" height="100%" href="data:image/svg+xml;utf8,${encodeURIComponent(`
-            <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="${headerHeight}" preserveAspectRatio="none">
-              <style>
-                .mix { mix-blend-mode: screen; }
-                .edge-top { fill: url(%23Y-top); }
-                .edge-bottom { fill: url(%23Y-bottom); }
-                .edge-left { fill: url(%23X-left); }
-                .edge-right { fill: url(%23X-right); }
-              </style>
-              <defs>
-                <linearGradient id="Y-top" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="%230F0" /><stop offset="100%" stop-color="%23000" /></linearGradient>
-                <linearGradient id="Y-bottom" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="%23000" /><stop offset="100%" stop-color="%230F0" /></linearGradient>
-                <linearGradient id="X-left" x1="0" x2="1" y1="0" y2="0"><stop offset="0%" stop-color="%23F00" /><stop offset="100%" stop-color="%23000" /></linearGradient>
-                <linearGradient id="X-right" x1="0" x2="1" y1="0" y2="0"><stop offset="0%" stop-color="%23000" /><stop offset="100%" stop-color="%23F00" /></linearGradient>
-              </defs>
-              
-              <rect width="100%" height="100%" fill="%23808080" />
-              
-              <g filter="blur(4px)">
-                <rect width="100%" height="100%" fill="%23000080" />
-                
-                <rect width="100%" height="${pillRadius}px" class="edge-top mix" />
-                <rect y="${headerHeight - pillRadius}px" width="100%" height="${pillRadius}px" class="edge-bottom mix" />
-                <rect width="${pillRadius}px" height="100%" class="edge-left mix" />
-                <rect x="calc(100% - ${pillRadius}px)" width="${pillRadius}px" height="100%" class="edge-right mix" />
-                
-                <rect x="4px" y="4px" width="calc(100% - 8px)" height="calc(100% - 8px)" fill="%23808080" rx="${pillRadius}px" ry="${pillRadius}px" filter="blur(4px)" />
-              </g>
-            </svg>
-          `)}" result="displacementMap" />
-
-          <feDisplacementMap in="SourceGraphic" in2="displacementMap" scale="${strength + chromaticAberration * 2}" xChannelSelector="R" yChannelSelector="G" />
-          <feColorMatrix type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="displacedR" />
-
-          <feDisplacementMap in="SourceGraphic" in2="displacementMap" scale="${strength + chromaticAberration}" xChannelSelector="R" yChannelSelector="G" />
-          <feColorMatrix type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="displacedG" />
-
-          <feDisplacementMap in="SourceGraphic" in2="displacementMap" scale="${strength}" xChannelSelector="R" yChannelSelector="G" />
-          <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="displacedB" />
-
-          <feBlend in="displacedR" in2="displacedG" mode="screen" />
-          <feBlend in2="displacedB" mode="screen" />
-        </filter>
-      </defs>
-    </svg>`) + `#${filterId}`;
+  const toggleMenu = () => setIsOpen((prev) => !prev)
+  const closeMenu = () => setIsOpen(false)
 
   return (
-    <header className="fixed top-0 inset-x-0 z-50 p-4 transition-all duration-500">
-      <div
-        className={`container-site mx-auto transition-all duration-500 rounded-full ${scrolled ? 'px-6 shadow-xl' : 'px-4'
+    <header className="fixed bottom-4 inset-x-0 z-50">
+      <div className="container-site relative md:max-w-md md:mx-auto">
+        <nav
+          aria-label="Navegación principal"
+          className={`absolute bottom-18 inset-x-0 origin-bottom transition-all duration-200 ${
+            isOpen
+              ? 'pointer-events-auto translate-y-0 scale-100 opacity-100'
+              : 'pointer-events-none translate-y-2 scale-95 opacity-0'
           }`}
-        style={{
-          backgroundColor: scrolled ? 'rgba(255, 255, 255, 0.35)' : 'transparent',
-          backdropFilter: scrolled
-            ? `url("${svgFilterDataUri}") blur(4px) brightness(1.08) saturate(1.4)`
-            : 'none',
-          WebkitBackdropFilter: scrolled
-            ? `url("${svgFilterDataUri}") blur(4px) brightness(1.08) saturate(1.4)`
-            : 'none',
-          boxShadow: scrolled
-            ? 'inset 0 0 12px 0px rgba(255, 255, 255, 0.45), 0 12px 32px rgba(0, 0, 0, 0.12)'
-            : 'none',
-          border: scrolled ? '1px solid rgba(255, 255, 255, 0.2)' : '1px solid transparent',
-        }}
-      >
-        <div className="flex items-center justify-between h-14">
-          <span className="text-sm tracking-tight text-neutral-900 drop-shadow-[0_1px_12px_rgba(255,255,255,0.6)]">
-            Sebastian Arias
-          </span>
+        >
+          <LiquidGlass
+            radius={24}
+            bevelDepth={16}
+            scale={200}
+            aberration={0}
+            frost={2}
+            tint={0.08}
+            contentClassName="p-2"
+            className="bg-black/45 shadow-[0_16px_40px_rgb(0_0_0/0.35),inset_0_1px_0_rgb(255_255_255/0.3)]"
+          >
+            <ul className="flex flex-col gap-1">
+              {NAV_LINKS.map((link) => (
+                <li key={link.name}>
+                  <a
+                    href={link.href}
+                    onClick={closeMenu}
+                    className="block rounded-xl px-3.5 py-2.5 text-base font-medium text-white/90 transition-colors hover:bg-white/10 hover:text-white"
+                  >
+                    {link.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </LiquidGlass>
+        </nav>
+
+        <LiquidGlass
+          radius={999}
+          bevelDepth={14}
+          scale={100}
+          aberration={0}
+          frost={1}
+          tint={0.08}
+          contentClassName="flex items-center justify-between h-15 w-full px-2.5"
+          className="bg-black/35 shadow-[0_12px_36px_rgb(0_0_0/0.28),inset_0_1px_0_rgb(255_255_255/0.35)]"
+        >
+          <Link
+            href="https://sebastianarias.com"
+            onClick={closeMenu}
+            className="flex shrink-0 items-center justify-center"
+          >
+            <Image
+              src="/images/sebastian-profile.jpg"
+              alt="Sebastian Arias"
+              width={44}
+              height={44}
+              className="rounded-full object-cover"
+            />
+          </Link>
+
           <a
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm font-medium text-neutral-900 hover:opacity-80 transition-opacity duration-300 no-underline  px-3 py-1.5"
+            className="mx-2 flex h-10 w-full items-center justify-center rounded-full bg-neutral-200 text-sm font-medium text-black shadow-inner shadow-white transition-colors hover:bg-neutral-300"
           >
-            Contacto
+            Contactar
           </a>
-        </div>
+
+          <button
+            type="button"
+            onClick={toggleMenu}
+            aria-expanded={isOpen}
+            aria-label={isOpen ? 'Cerrar menú' : 'Abrir menú'}
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-white/15"
+          >
+            <div className="flex flex-col items-end justify-center gap-1">
+              <span
+                className={`h-[2px] w-4 rounded-full bg-neutral-200 transition-all duration-300 ease-in-out ${
+                  isOpen ? 'translate-y-[6px] rotate-45' : ''
+                }`}
+              />
+              <span
+                className={`h-[2px] w-4 rounded-full bg-neutral-200 transition-all duration-300 ease-in-out ${
+                  isOpen ? 'opacity-0' : ''
+                }`}
+              />
+              <span
+                className={`h-[2px] w-4 rounded-full bg-neutral-200 transition-all duration-300 ease-in-out ${
+                  isOpen ? 'w-4 -translate-y-[6px] -rotate-45' : 'w-4'
+                }`}
+              />
+            </div>
+          </button>
+        </LiquidGlass>
       </div>
     </header>
   )

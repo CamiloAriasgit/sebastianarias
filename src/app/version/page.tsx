@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Header from '../components/layout/HeaderVersion'
+import Header from '../components/layout/Header'
 import ScrollRuler from '../components/ui/ScrollRuler'
 import HeroSection, { heroGradient } from "../components/sections/desing/Hero";
 import AboutSection, { aboutGradient } from "../components/sections/desing/Features1";
@@ -23,7 +23,7 @@ export default function VersionPage() {
           if (entry.isIntersecting) setActiveId(entry.target.id);
         });
       },
-      { threshold: 0.6 } // umbral más alto = cambia justo cuando la sección "encaja"
+      { threshold: 0.6 } 
     );
 
     const sections = containerRef.current?.querySelectorAll("section");
@@ -42,7 +42,6 @@ export default function VersionPage() {
         className="relative h-[100dvh] snap-y snap-mandatory overflow-y-scroll scroll-smooth"
       >
         <FloatingGlassPill width={220} height={56}>
-          <span></span>
         </FloatingGlassPill>
         <Header />
         <HeroSection />

@@ -28,7 +28,6 @@ export default function Header() {
                 <div
                     className={`bg-black/40 backdrop-blur-md overflow-hidden transition-all duration-300 ease-in-out rounded-[30px]`}
                 >
-                    {/* Lista de enlaces (se abre arriba, empuja la altura) */}
                     <nav
                         className={`overflow-hidden transition-all duration-300 ease-in-out ${isOpen ? 'max-h-80 opacity-100' : 'max-h-0 opacity-0'
                             }`}
@@ -48,7 +47,6 @@ export default function Header() {
                         </ul>
                     </nav>
 
-                    {/* Fila fija: avatar / contactar / menu */}
                     <div className="flex items-center justify-between h-15 px-2.5">
                         <Link
                             href="https://sebastianarias.com"
